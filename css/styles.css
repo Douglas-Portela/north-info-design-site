@@ -355,6 +355,13 @@ header {
 }
 
 @media (max-width: 900px) {
+  .topbar .wrap {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 2px;
+  }
+
   .menu-btn {
     display: block;
     justify-self: start;
@@ -366,16 +373,28 @@ header {
     grid-column: 2;
     grid-row: 1;
     justify-self: center;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .wm {
+    text-align: left;
   }
 
   .wm b,
   .wm strong {
-    font-size: 1.2rem;
+    font-size: 1.35rem;
+  }
+
+  .wm small {
+    font-size: 0.72rem;
   }
 
   .logo .mt {
-    width: 68px;
-    height: 20px;
+    width: 84px;
+    height: auto;
+    padding: 4px 6px;
   }
 
   .bar nav:first-child,
