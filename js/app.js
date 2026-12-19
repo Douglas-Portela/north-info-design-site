@@ -811,8 +811,10 @@ function route() {
 
   // Update the footer text
   document.getElementById("ft").innerHTML =
-    "<div><strong>North Info Design</strong><br>" + L().ft + "</div>" +
-    "<div>" + EM + "</div>";
+    "<div><strong>North Info Design</strong><br>" + L().ft + "<br>" +
+    "© " + new Date().getFullYear() + " North Info Design. All rights reserved.</div>" +
+    "<div>" + EM + "</div>" +
+    '<div style="flex-basis:100%">North Info Design lives and works in Whitehorse, on the traditional territories of the Kwanlin Dün First Nation and the Ta’an Kwäch’än Council. We acknowledge and respect the peoples who have cared for this land since time immemorial.</div>';
 
 }
 
