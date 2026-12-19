@@ -1,0 +1,1162 @@
+/* ==========================================================================
+   1. VARIABLES AND THEMES (LIGHT / DARK)
+   ========================================================================== */
+:root {
+  --bg: #f3f8fb;
+  --surf: #ffffff;
+  --ink: #0c1f3a;
+  --mut: #4a5d76;
+  --line: #d0deea;
+  --brand: #0f4c81;
+  --on-brand: #ffffff;
+  --acc: #3fdc82;
+  --on-acc: #052414;
+  --soft: #e4f0f7;
+  --grn: #3fdc82;
+  --teal: #35c6c0;
+  --vio: #b24fc9;
+  --gt: #168a4c;
+
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #081628;
+    --surf: #0f2342;
+    --ink: #e8f1fb;
+    --mut: #9db2c9;
+    --line: #213a5c;
+    --brand: #5fd0e6;
+    --on-brand: #04202a;
+    --acc: #5be08f;
+    --gt: #5be08f;
+    --soft: #10294a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #081628;
+  --surf: #0f2342;
+  --ink: #e8f1fb;
+  --mut: #9db2c9;
+  --line: #213a5c;
+  --brand: #5fd0e6;
+  --on-brand: #04202a;
+  --acc: #5be08f;
+  --gt: #5be08f;
+  --soft: #10294a;
+}
+
+/* ==========================================================================
+   2. RESET AND BASE TYPOGRAPHY
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* Fixed safe-area (notch) bar on mobile devices */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: #0b1f3a;
+  z-index: 30;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Bricolage Grotesque", "IBM Plex Sans", sans-serif;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3.8rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: 62ch;
+}
+
+a {
+  color: var(--brand);
+}
+
+img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ==========================================================================
+   3. TOPBAR
+   ========================================================================== */
+.topbar {
+  background: #0b1f3a;
+  color: #ffffff;
+  font-size: 0.85rem;
+  padding: 8px 0;
+  border-bottom: 3px solid;
+  border-image: linear-gradient(90deg, var(--teal), var(--grn), var(--vio)) 1;
+}
+
+.topbar a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.topbar .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.topbar .topmail strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.topbar .topmail {
+  overflow-wrap: anywhere;
+}
+
+.topbar .toparea {
+  opacity: 0.85;
+}
+
+/* Service-area neighbourhood chips */
+.areas span {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surf);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   4. HEADER, LOGO AND MAIN NAVIGATION
+   ========================================================================== */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: linear-gradient(rgba(6, 18, 37, 0.3), rgba(6, 18, 37, 0.55)), var(--sky) center 60% / cover, #061225;
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+/* Logo */
+.logo {
+  font: 800 1.5rem "Bricolage Grotesque", sans-serif;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo .mt {
+  width: 120px;
+  height: auto;
+  display: block;
+  background: rgba(245, 248, 252, 0.45);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+  padding: 6px 10px;
+}
+
+.logo i {
+  width: 22px;
+  height: 22px;
+  border: 3px solid var(--brand);
+  border-radius: 50%;
+  position: relative;
+  display: inline-block;
+}
+
+.logo i::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: var(--acc);
+  border-radius: 50%;
+  right: -6px;
+  top: -6px;
+}
+
+.wm {
+  display: block;
+  text-align: center;
+}
+
+.wm b,
+.wm strong {
+  display: block;
+  font: 800 1.5rem "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, var(--ink), var(--brand));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.wm small {
+  display: block;
+  font: 500 0.68rem "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.3em;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.wm em {
+  font-style: normal;
+  color: var(--gt);
+  font-weight: 600;
+}
+
+/* Navigation lists */
+.bar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.bar nav:first-child,
+#nl {
+  justify-self: start;
+}
+
+.rt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+}
+
+.bar ul a,
+.menu-btn {
+  font: 600 0.95rem "IBM Plex Sans", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 10px 8px;
+  border-radius: 8px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: block;
+}
+
+.bar ul a:hover,
+.bar ul a[aria-current] {
+  background: none;
+  color: var(--brand);
+}
+
+/* Submenus and mobile menu */
+.has-sub {
+  position: relative;
+}
+
+.sub {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 230px;
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px;
+  display: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.sub ul {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.has-sub:hover > .sub,
+.has-sub:focus-within > .sub {
+  display: block;
+}
+
+.rt .sub {
+  left: auto;
+  right: 0;
+}
+
+.menu-btn {
+  display: none;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .menu-btn {
+    display: block;
+    justify-self: start;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+
+  .wm b,
+  .wm strong {
+    font-size: 1.2rem;
+  }
+
+  .logo .mt {
+    width: 68px;
+    height: 20px;
+  }
+
+  .bar nav:first-child,
+  #nl,
+  .rt {
+    display: none;
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bar nav:first-child,
+  #nl {
+    grid-row: 2;
+  }
+
+  .rt {
+    grid-row: 3;
+    padding-bottom: 12px;
+  }
+
+  header.open {
+    max-height: 100vh;
+    overflow: auto;
+  }
+
+  header.open nav:first-child,
+  header.open #nl,
+  header.open .rt {
+    display: flex;
+  }
+
+  .bar ul {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sub {
+    position: static;
+    display: block;
+    box-shadow: none;
+    border: 0;
+    border-left: 2px solid var(--line);
+    border-radius: 0;
+    margin-left: 12px;
+    background: none;
+  }
+}
+
+/* ==========================================================================
+   5. MAIN CONTENT AND HERO
+   ========================================================================== */
+main {
+  min-height: 70vh;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 44px;
+  background:
+    radial-gradient(60% 80% at 12% 0%, color-mix(in srgb, var(--grn) 26%, transparent), transparent 70%),
+    radial-gradient(50% 70% at 88% 8%, color-mix(in srgb, var(--vio) 20%, transparent), transparent 70%),
+    radial-gradient(60% 60% at 50% 100%, color-mix(in srgb, var(--teal) 18%, transparent), transparent 70%);
+}
+
+.hero .grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .hero .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--mut);
+}
+
+.hbg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(150px, 24vw, 260px);
+  pointer-events: none;
+}
+
+.hbg .b1 {
+  fill: var(--brand);
+  opacity: 0.14;
+}
+
+.hbg .b2 {
+  fill: var(--brand);
+  opacity: 0.08;
+}
+
+.hbg .an {
+  fill: var(--brand);
+  opacity: 0.5;
+}
+
+/* ==========================================================================
+   6. BUTTONS, CARDS AND INTERFACE ELEMENTS
+   ========================================================================== */
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font: 600 1rem "IBM Plex Sans", sans-serif;
+  text-decoration: none;
+  border: 2px solid var(--brand);
+  color: var(--brand);
+  background: none;
+  cursor: pointer;
+}
+
+.btn.pri {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.btn.acc {
+  background: linear-gradient(90deg, var(--grn), var(--teal));
+  color: var(--on-acc);
+  border-color: transparent;
+}
+
+.dual {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surf);
+}
+
+.dual > div {
+  padding: 18px 20px;
+}
+
+.dual .web {
+  background: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.dots b {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.skel {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--line);
+  margin: 8px 0;
+}
+
+.skel.a {
+  width: 60%;
+  background: var(--brand);
+  height: 16px;
+}
+
+.skel.b {
+  width: 90%;
+}
+
+.skel.c {
+  width: 75%;
+}
+
+.sup {
+  font: 500 0.95rem/1.7 ui-monospace, Menlo, monospace;
+}
+
+.ok {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   7. SECTIONS, TILES AND INNER PAGES
+   ========================================================================== */
+section.blk {
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+}
+
+.rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 20px;
+}
+
+a.tile {
+  display: block;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surf);
+  text-decoration: none;
+  color: var(--ink);
+}
+
+a.tile:hover {
+  border-color: var(--brand);
+}
+
+a.tile p {
+  color: var(--mut);
+  margin: 0;
+}
+
+a.tile.big {
+  background: linear-gradient(135deg, #0b2a4f, #14607a 60%, #1c8a72);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+a.tile.big p {
+  color: inherit;
+  opacity: 0.9;
+}
+
+.crumb {
+  font-size: 0.95rem;
+  color: var(--mut);
+  padding: 28px 0 0;
+}
+
+.crumb a {
+  color: var(--mut);
+}
+
+.page {
+  padding: 20px 0 64px;
+}
+
+dl.what {
+  margin: 24px 0;
+  border-top: 1px solid var(--line);
+}
+
+dl.what div {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.4fr) 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+dl.what dt {
+  font-weight: 600;
+}
+
+dl.what dd {
+  margin: 0;
+  color: var(--mut);
+}
+
+@media (max-width: 620px) {
+  dl.what div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+ol.steps {
+  padding-left: 1.2em;
+  max-width: 62ch;
+}
+
+ol.steps li {
+  margin-bottom: 0.6em;
+}
+
+.band {
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--grn) 18%, var(--soft)),
+    color-mix(in srgb, var(--vio) 14%, var(--soft))
+  );
+  border-radius: 14px;
+  padding: 28px;
+  margin-top: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.band h3 {
+  margin: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips a {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  text-decoration: none;
+  background: var(--surf);
+}
+
+.me {
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin: 20px 0 28px;
+}
+
+.me-photos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  flex: 0 1 420px;
+  width: min(420px, 100%);
+}
+
+.me-photos .photo {
+  width: 100%;
+}
+
+.me-text {
+  flex: 1 1 320px;
+  min-width: min(320px, 100%);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.me-text .lead {
+  margin-top: 0;
+}
+
+.bio {
+  margin: 0;
+}
+
+.bio p {
+  margin: 0 0 14px;
+  line-height: 1.65;
+}
+
+.photo {
+  width: min(420px, 100%);
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid var(--brand);
+  box-shadow: 0 12px 32px rgba(6, 18, 37, 0.22);
+}
+
+/* ==========================================================================
+   8. FORMS AND MESSAGES
+   ========================================================================== */
+form {
+  display: grid;
+  gap: 16px;
+  max-width: 820px;
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surf);
+  color: var(--ink);
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+}
+
+fieldset label {
+  font-weight: 400;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+fieldset input {
+  width: auto;
+}
+
+fieldset.qsec {
+  display: grid;
+  gap: 16px;
+  padding: 20px;
+}
+
+fieldset.qsec > legend {
+  font-family: var(--disp);
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 0 8px;
+}
+
+fieldset.qsec fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+fieldset.qsec fieldset legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 2px 18px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 620px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.note {
+  padding: 16px;
+  border-left: 4px solid var(--acc);
+  background: var(--soft);
+  border-radius: 6px;
+  margin-top: 16px;
+}
+
+.err {
+  color: #b3261e;
+  min-height: 1.2em;
+}
+
+/* ==========================================================================
+   9. FOOTER AND CHAT ASSISTANT
+   ========================================================================== */
+footer {
+  border-top: 1px solid var(--line);
+  padding: 32px 0 96px;
+  color: var(--mut);
+  font-size: 0.95rem;
+}
+
+footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: space-between;
+}
+
+footer a {
+  color: var(--mut);
+}
+
+#cb {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--acc);
+  color: var(--on-acc);
+  padding: 12px 18px;
+  border-radius: 99px;
+  font: 600 1rem "IBM Plex Sans", sans-serif;
+  border: 0;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  z-index: 15;
+}
+
+#cp {
+  position: fixed;
+  right: 16px;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
+  width: min(340px, calc(100% - 32px));
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  z-index: 15;
+  display: none;
+  flex-direction: column;
+  max-height: 70vh;
+}
+
+#cp.open {
+  display: flex;
+}
+
+#cp h3 {
+  margin: 0;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.05rem;
+}
+
+#cl {
+  padding: 12px 16px;
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.m {
+  background: var(--soft);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.97rem;
+}
+
+.m.u {
+  background: var(--brand);
+  color: var(--on-brand);
+  justify-self: end;
+}
+
+.qr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 14px;
+}
+
+.qr button {
+  font: 500 0.9rem "IBM Plex Sans", sans-serif;
+  border: 1px solid var(--brand);
+  color: var(--brand);
+  background: none;
+  border-radius: 99px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   10. BACKGROUND EFFECTS (AURORA AND FIXED MOUNTAINS)
+   ========================================================================== */
+:root {
+  --sky: url(../assets/aurora-sky.jpg);
+  --ah: clamp(72px, 9vw, 100px);
+}
+
+.bgfx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.bgfx .sky {
+  background-image: var(--sky);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 60vh;
+  background-size: cover;
+  background-position: center bottom;
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(transparent, #000000 75%);
+  mask-image: linear-gradient(transparent, #000000 75%);
+}
+
+.bgfx svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(170px, 30vh, 320px);
+}
+
+.bgfx .b1 {
+  fill: var(--brand);
+  opacity: 0.16;
+}
+
+.bgfx .b2 {
+  fill: var(--brand);
+  opacity: 0.09;
+}
+
+.bgfx .an {
+  fill: var(--brand);
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   11. LOGO CONTRAST AND ANIMAL-SILHOUETTE MENU
+   ========================================================================== */
+.logo {
+  position: relative;
+  isolation: isolate;
+}
+
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: -10px -70px;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    rgba(6, 18, 37, 0.72),
+    rgba(6, 18, 37, 0.35) 55%,
+    rgba(6, 18, 37, 0)
+  );
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: radial-gradient(closest-side, #000000 55%, transparent);
+  mask-image: radial-gradient(closest-side, #000000 55%, transparent);
+}
+
+.logo .wm b,
+.logo .wm strong {
+  background: linear-gradient(90deg, #ffffff, #bfe9ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo .wm small {
+  color: #d6e6f7;
+}
+
+.logo .wm em {
+  color: inherit;
+}
+
+/* Animal-shaped navigation buttons */
+.bar ul a.an {
+  position: relative;
+  display: block;
+  padding: 0;
+  border-radius: 0;
+  color: #ffffff;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-image: var(--img);
+  height: calc(var(--ah) * var(--k, 1));
+  width: calc(var(--ah) * var(--k, 1) * var(--arn));
+  filter: drop-shadow(0 0 7px rgba(63, 220, 130, 0.45));
+  text-transform: uppercase;
+}
+
+.bar ul a.an span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 700 clamp(10px, calc(var(--ah) * 0.125), 12.5px) / 1 "IBM Plex Sans", sans-serif;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  font-size: calc(clamp(10px, calc(var(--ah) * 0.125), 12.5px) * var(--fm, 1));
+}
+
+.bar ul a.an:hover {
+  filter: drop-shadow(0 0 11px rgba(63, 220, 130, 0.95)) brightness(1.18);
+  color: #ffffff;
+}
+
+.bar ul a.an[aria-current] span {
+  color: #5be08f;
+}
+
+/* Text proportions and position for each animal */
+.an.wolf {
+  --img: url(../assets/animal-wolf.png);
+  --arn: 1.153;
+  --fm: 0.9;
+}
+
+.an.wolf span {
+  left: 52.3%;
+  top: 53.9%;
+}
+
+.an.bear {
+  --img: url(../assets/animal-bear.png);
+  --arn: 1.695;
+  --fm: 1;
+}
+
+.an.bear span {
+  left: 46%;
+  top: 37.1%;
+}
+
+.an.lynx {
+  --img: url(../assets/animal-lynx.png);
+  --arn: 1.435;
+  --k: 0.9;
+  --fm: 0.9;
+}
+
+.an.lynx span {
+  left: 48.8%;
+  top: 47%;
+}
+
+.an.caribou {
+  --img: url(../assets/animal-caribou.png);
+  --arn: 1.148;
+  --k: 1.1;
+  --fm: 1;
+}
+
+.an.caribou span {
+  left: 54%;
+  top: 57.6%;
+}
+
+/* Responsive animal adjustments on mobile */
+@media (max-width: 900px) {
+  :root {
+    --ah: 84px;
+  }
+
+  .bar ul > li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bar ul a.an {
+    margin: 2px auto;
+  }
+
+  .sub a,
+  .sub ul a {
+    color: #ffffff;
+  }
+
+  .bar ul a:hover,
+  .bar ul a[aria-current] {
+    color: #5be08f;
+  }
+}
