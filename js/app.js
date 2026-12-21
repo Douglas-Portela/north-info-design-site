@@ -508,6 +508,28 @@ function contact() {
 }
 
 // Quote hub (choose a service)
+function privacy() {
+  return (
+    '<div class="wrap page">' +
+      crumb([["Privacy"]]) +
+      '<h1 style="margin-top:.4em">Privacy</h1>' +
+      '<p class="lead">This page explains, in plain language, what information this website collects and why.</p>' +
+      "<h2>Quote forms</h2>" +
+      "<p>When you send a quote request, we receive the details you enter, such as your name, email address, phone number if you provide one, your neighbourhood and information about the service you need. We use this only to reply to your request, prepare your quote and provide the service you asked for.</p>" +
+      "<h2>Live chat</h2>" +
+      "<p>If you use the chat button, your messages are handled through tawk.to so we can reply to you in real time. Please do not send passwords or payment card details through the chat.</p>" +
+      "<h2>Website statistics</h2>" +
+      "<p>We use Google Analytics to understand, in aggregate, how visitors use this site, such as which pages are visited. This helps us improve the site. We do not sell your personal information.</p>" +
+      "<h2>Sharing</h2>" +
+      "<p>Your information is shared only with the service providers needed to run this website and respond to you, such as the form, chat and statistics providers named above, or when required by law.</p>" +
+      "<h2>Your choices</h2>" +
+      '<p>You can ask what personal information we hold about you, or ask us to correct or delete it, by emailing <a href="mailto:' + EM + '">' + EM + "</a>.</p>" +
+      "<h2>Changes</h2>" +
+      "<p>If this page changes, the updated version will be posted here.</p>" +
+    "</div>"
+  );
+}
+
 function quoteHub() {
   var l = L();
   var q = l.q;
@@ -778,6 +800,8 @@ function route() {
     o = about();
   } else if (h === "contact") {
     o = contact();
+  } else if (h === "privacy") {
+    o = privacy();
   } else if (h === "quote") {
     o = quoteHub();
   } else if (h.indexOf("quote-") === 0 && L().S[h.slice(6)]) {
@@ -813,7 +837,7 @@ function route() {
   document.getElementById("ft").innerHTML =
     "<div><strong>North Info Design</strong><br>" + L().ft + "<br>" +
     "© " + new Date().getFullYear() + " North Info Design. All rights reserved.</div>" +
-    "<div>" + EM + "</div>" +
+    "<div>" + EM + '<br><a href="#privacy">Privacy</a></div>' +
     '<div style="flex-basis:100%">North Info Design lives and works in Whitehorse, on the traditional territories of the Kwanlin Dün First Nation and the Ta’an Kwäch’än Council. We acknowledge and respect the peoples who have cared for this land since time immemorial.</div>';
 
 }
