@@ -93,7 +93,7 @@ var C = {
     "Choose the easiest way to reach us.",
     [
       ["Email", EM],
-      ["Hours", "Monday to Friday, 9 a.m. to 6 p.m. Saturday, 10 a.m. to 4 p.m."],
+      ["Hours", "Monday to Thursday, 9 a.m. to 5 p.m. Friday, 9 a.m. to 4 p.m. Saturday, 10 a.m. to 4 p.m."],
       ["Service area", "Whitehorse, Yukon — Porter Creek, Whistle Bend, Copper Ridge, Riverdale and Downtown."],
       ["Chat", "Use the chat button in the corner of your screen."]
     ]
